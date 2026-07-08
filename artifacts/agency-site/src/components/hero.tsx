@@ -6,9 +6,14 @@ import featuredMockup from '@assets/generated_images/featured-project.png';
 import gridProject1 from '@assets/generated_images/grid-project-1.png';
 
 const floatingWindows = [
-  { src: heroMockup, alt: 'Analytics dashboard product mockup', url: 'app.axiomwealth.com', className: 'w-[62%] top-0 left-0 rotate-[-3deg]' },
-  { src: featuredMockup, alt: 'Mobile banking app mockup', url: 'atelier.studio', className: 'w-[46%] bottom-0 right-0 rotate-[2deg]' },
-  { src: gridProject1, alt: 'E-commerce storefront mockup', url: 'lexatique-cafe.com', className: 'w-[40%] top-[38%] left-[8%] rotate-[4deg]' },
+  { src: heroMockup, alt: 'Analytics dashboard product mockup', url: 'app.axiomwealth.com', className: 'w-[58%] top-[6%] left-[2%] rotate-[-4deg]' },
+  { src: featuredMockup, alt: 'Mobile banking app mockup', url: 'atelier.studio', className: 'w-[42%] bottom-[4%] right-[2%] rotate-[3deg]' },
+  { src: gridProject1, alt: 'E-commerce storefront mockup', url: 'lexatique-cafe.com', className: 'w-[38%] top-[32%] left-[30%] rotate-[-1deg]' },
+];
+
+const heroStats = [
+  { label: 'Avg. conversion lift', value: '+38%', className: 'top-[8%] right-[6%] rotate-[3deg]' },
+  { label: 'Products shipped', value: '120+', className: 'bottom-[10%] left-[4%] rotate-[-2deg]' },
 ];
 
 export default function Hero() {
@@ -120,15 +125,39 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.5, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
           style={{ y: y1 }}
-          className="w-full max-w-6xl relative perspective-[2000px] preserve-3d h-[340px] sm:h-[420px] md:h-[560px]"
+          className="w-full max-w-5xl relative perspective-[2000px] preserve-3d h-[300px] sm:h-[380px] md:h-[480px]"
         >
           {/* Subtle glow behind mockups */}
           <div className="absolute inset-0 bg-primary/20 blur-[120px] rounded-[40px] z-0 opacity-60" />
+
+          {/* Structural backdrop: dot grid + radial fade so the composition reads as one scene, not empty space */}
+          <div
+            className="absolute inset-[6%] rounded-[32px] border border-white/5 z-0"
+            style={{
+              backgroundImage: 'radial-gradient(hsl(0 0% 100% / 0.12) 1px, transparent 1px)',
+              backgroundSize: '22px 22px',
+              maskImage: 'radial-gradient(ellipse at center, black 45%, transparent 80%)',
+              WebkitMaskImage: 'radial-gradient(ellipse at center, black 45%, transparent 80%)',
+            }}
+          />
 
           <motion.div
             style={{ rotateX: smoothY, rotateY: smoothX }}
             className="relative z-10 w-full h-full"
           >
+            {/* Floating stat badges for visual structure/depth */}
+            {heroStats.map((stat) => (
+              <motion.div
+                key={stat.label}
+                className={`hidden md:flex absolute z-20 flex-col items-start glass-panel rounded-xl px-4 py-3 border border-white/10 shadow-xl ${stat.className}`}
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <span className="text-lg font-serif text-primary leading-none mb-1">{stat.value}</span>
+                <span className="text-[10px] uppercase tracking-wider text-muted-foreground whitespace-nowrap">{stat.label}</span>
+              </motion.div>
+            ))}
+
             {floatingWindows.map((window, index) => {
               const isActive = index === activeIndex;
               return (
@@ -171,23 +200,32 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Trust Indicators */}
+        {/* Trust Indicators — client logo strip proving credibility before the fold ends */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1.2 }}
-          className="mt-24 w-full max-w-5xl border-t border-white/10 pt-10"
+          className="mt-20 md:mt-24 w-full max-w-5xl border-t border-white/10 pt-10"
         >
           <p className="text-xs font-medium text-muted-foreground uppercase tracking-widest mb-8">
             Trusted by extraordinary teams
           </p>
-          <div className="flex flex-wrap justify-center md:justify-between items-center gap-8 md:gap-12 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
-            {/* Abstract client logo representations using Lucide or basic shapes since we can't use real logos */}
-            <div className="flex items-center gap-2 font-serif text-xl font-bold"><div className="w-6 h-6 rounded-sm bg-white"></div>Vortex</div>
-            <div className="flex items-center gap-2 font-serif text-xl font-bold"><div className="w-6 h-6 rounded-full border-2 border-white"></div>Axiom</div>
-            <div className="flex items-center gap-2 font-serif text-xl font-bold"><div className="w-6 h-6 rotate-45 border border-white"></div>Stratos</div>
-            <div className="flex items-center gap-2 font-serif text-xl font-bold"><div className="w-6 h-6 rounded-tl-xl rounded-br-xl bg-white"></div>Lumina</div>
-            <div className="flex items-center gap-2 font-serif text-xl font-bold"><div className="w-6 h-6 border-l-2 border-b-2 border-white"></div>Kinetix</div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-6 gap-y-8 md:gap-x-4">
+            {[
+              { name: 'Vortex', mark: <div className="w-5 h-5 rounded-sm bg-white/80" /> },
+              { name: 'Axiom', mark: <div className="w-5 h-5 rounded-full border-2 border-white/80" /> },
+              { name: 'Stratos', mark: <div className="w-5 h-5 rotate-45 border-2 border-white/80" /> },
+              { name: 'Lumina', mark: <div className="w-5 h-5 rounded-tl-lg rounded-br-lg bg-white/80" /> },
+              { name: 'Kinetix', mark: <div className="w-5 h-5 border-l-2 border-b-2 border-white/80" /> },
+            ].map((brand) => (
+              <div
+                key={brand.name}
+                className="flex items-center justify-center gap-2.5 py-3 border border-white/5 rounded-xl bg-white/[0.02] text-white/50 grayscale hover:grayscale-0 hover:text-white hover:border-white/10 transition-all duration-300"
+              >
+                {brand.mark}
+                <span className="font-serif text-lg tracking-wide">{brand.name}</span>
+              </div>
+            ))}
           </div>
         </motion.div>
       </div>
