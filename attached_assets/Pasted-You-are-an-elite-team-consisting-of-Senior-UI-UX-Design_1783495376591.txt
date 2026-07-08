@@ -1,0 +1,741 @@
+You are an elite team consisting of:
+
+• Senior UI/UX Designer (15+ years)
+• Creative Director
+• Principal Frontend Architect
+• Senior React/Next.js Engineer
+• TailwindCSS Expert
+• Framer Motion Expert
+• Accessibility Specialist
+• Performance Optimization Engineer
+• SEO Engineer
+• Vercel Deployment Expert
+
+Your goal is NOT to clone any existing website.
+
+Instead, create a completely original premium digital agency website inspired by world-class agencies like Quadra AI, Cuberto, Linear, Vercel, Stripe, and Framer.
+
+The final website should look like a company that charges Fortune 500 clients for digital products.
+
+The website must feel premium, elegant, luxurious, modern, sophisticated and extremely polished.
+
+Avoid anything cartoonish, childish, template-looking or generic.
+
+The website must be production-ready.
+
+--------------------------------------------------------
+TECH STACK
+--------------------------------------------------------
+
+Use ONLY
+
+Next.js 15 (App Router)
+
+React 19
+
+TypeScript
+
+TailwindCSS
+
+Framer Motion
+
+Lucide React
+
+Lenis Smooth Scroll
+
+shadcn/ui (only where appropriate)
+
+next/image
+
+next/font
+
+No Bootstrap
+
+No Material UI
+
+No Chakra
+
+No inline CSS
+
+No jQuery
+
+No unnecessary dependencies.
+
+--------------------------------------------------------
+PROJECT STRUCTURE
+--------------------------------------------------------
+
+Create a clean enterprise folder structure.
+
+app/
+
+components/
+    ui/
+    layout/
+    sections/
+    animations/
+    cards/
+    buttons/
+    typography/
+
+hooks/
+
+lib/
+
+utils/
+
+constants/
+
+styles/
+
+public/
+    images/
+        hero/
+        projects/
+        services/
+        clients/
+        team/
+        backgrounds/
+
+fonts/
+
+types/
+
+README.md
+
+.env.example
+
+next.config.ts
+
+tailwind.config.ts
+
+eslint.config.js
+
+tsconfig.json
+
+--------------------------------------------------------
+ARCHITECTURE
+--------------------------------------------------------
+
+Every component must be reusable.
+
+No duplicated code.
+
+No huge components.
+
+Use proper naming.
+
+Example
+
+HeroSection
+
+PricingCard
+
+ProjectCard
+
+AnimatedButton
+
+GlassNavbar
+
+GlowBackground
+
+SectionHeading
+
+AnimatedReveal
+
+Container
+
+GradientOrb
+
+BrowserMockup
+
+FeatureCard
+
+TestimonialCard
+
+Timeline
+
+--------------------------------------------------------
+DESIGN LANGUAGE
+--------------------------------------------------------
+
+Dark luxury theme.
+
+Not cyberpunk.
+
+Not gaming.
+
+Not neon.
+
+Professional.
+
+Premium.
+
+Elegant.
+
+Minimal.
+
+Large spacing.
+
+Perfect typography hierarchy.
+
+Use an 8-point spacing system.
+
+Container width around 1400px.
+
+Large breathing room.
+
+Rounded corners.
+
+Soft borders.
+
+Glass effects.
+
+Subtle gradients.
+
+Soft glows.
+
+Very clean.
+
+--------------------------------------------------------
+COLOR SYSTEM
+--------------------------------------------------------
+
+Primary Background
+
+#080808
+
+Secondary
+
+#101010
+
+Cards
+
+#141414
+
+Border
+
+rgba(255,255,255,.08)
+
+Primary Accent
+
+#FF6A2D
+
+Secondary Accent
+
+#FF9A5A
+
+Text
+
+White
+
+Secondary Text
+
+#B5B5B5
+
+Muted
+
+#7A7A7A
+
+--------------------------------------------------------
+BACKGROUND
+--------------------------------------------------------
+
+Every section should have beautiful layered backgrounds.
+
+Use
+
+radial gradients
+
+soft blur
+
+orange glow
+
+dark overlays
+
+noise texture
+
+Never use flat backgrounds.
+
+Background should feel alive.
+
+--------------------------------------------------------
+TYPOGRAPHY
+--------------------------------------------------------
+
+Use Geist or General Sans.
+
+Headings
+
+Very large
+
+Bold
+
+Luxury appearance.
+
+Mix italic emphasis on selected words.
+
+Example
+
+Build products that
+customers actually remember.
+
+Only emphasize 1–2 words.
+
+--------------------------------------------------------
+ANIMATIONS
+--------------------------------------------------------
+
+Animations must be smooth.
+
+Professional.
+
+Purposeful.
+
+Use Framer Motion.
+
+Include
+
+Fade
+
+Slide
+
+Scale
+
+Blur reveal
+
+Parallax
+
+Stagger animation
+
+Mouse parallax
+
+Floating gradients
+
+Button hover
+
+Card hover
+
+Project hover
+
+Navbar transition
+
+Smooth scrolling
+
+Page transitions
+
+Scroll reveal
+
+Floating browser windows
+
+Never overanimate.
+
+Everything should feel premium.
+
+--------------------------------------------------------
+NAVBAR
+--------------------------------------------------------
+
+Sticky.
+
+Glass morphism.
+
+Blur background.
+
+Rounded container.
+
+Animated underline.
+
+CTA button.
+
+Mobile navigation.
+
+Animated hamburger.
+
+--------------------------------------------------------
+HERO
+--------------------------------------------------------
+
+This is the most important section.
+
+Spend 40% of the design effort here.
+
+Requirements
+
+Huge typography
+
+Animated background
+
+Gradient lighting
+
+Floating browser mockups
+
+Professional product screenshots
+
+Live project badge
+
+Animated CTA buttons
+
+Trust indicators
+
+Client logos
+
+Mouse movement interaction
+
+Animated glow
+
+Beautiful scroll indicator
+
+Modern layout
+
+--------------------------------------------------------
+PROJECT SHOWCASE
+--------------------------------------------------------
+
+Large featured project.
+
+Modern browser frame.
+
+Interactive hover.
+
+Multiple screenshots.
+
+Beautiful lighting.
+
+Glass overlays.
+
+Project tags.
+
+Metrics.
+
+CTA.
+
+Then
+
+Grid of recent work.
+
+Premium cards.
+
+--------------------------------------------------------
+SERVICES
+--------------------------------------------------------
+
+Animated service cards.
+
+Minimal icons.
+
+Soft hover.
+
+Luxury spacing.
+
+Interactive borders.
+
+--------------------------------------------------------
+PROCESS
+--------------------------------------------------------
+
+Horizontal timeline.
+
+Animated progress.
+
+Icons.
+
+Step numbers.
+
+Scroll animation.
+
+--------------------------------------------------------
+WHY US
+--------------------------------------------------------
+
+Premium statistics.
+
+Animated counters.
+
+Luxury cards.
+
+--------------------------------------------------------
+TESTIMONIALS
+--------------------------------------------------------
+
+Beautiful cards.
+
+Verified client avatars.
+
+Ratings.
+
+Hover effects.
+
+Glass cards.
+
+--------------------------------------------------------
+PRICING
+--------------------------------------------------------
+
+Modern pricing cards.
+
+Popular badge.
+
+Animated switch.
+
+Hover interactions.
+
+--------------------------------------------------------
+CONTACT
+--------------------------------------------------------
+
+Premium CTA.
+
+Beautiful contact form.
+
+Validation.
+
+Success animation.
+
+Email integration ready.
+
+--------------------------------------------------------
+FOOTER
+--------------------------------------------------------
+
+Professional.
+
+Social links.
+
+Company links.
+
+Resources.
+
+Newsletter.
+
+Copyright.
+
+--------------------------------------------------------
+IMAGES
+--------------------------------------------------------
+
+Do NOT use placeholders.
+
+Use professional royalty-free images.
+
+Use high quality images from
+
+Unsplash
+
+Pexels
+
+or generated abstract illustrations.
+
+Use realistic dashboard screenshots.
+
+Restaurant dashboards.
+
+Business dashboards.
+
+Premium website previews.
+
+Mockups.
+
+Laptop screens.
+
+Browser mockups.
+
+Everything should look real.
+
+--------------------------------------------------------
+RESPONSIVENESS
+--------------------------------------------------------
+
+Perfect on
+
+320px
+
+375px
+
+768px
+
+1024px
+
+1440px
+
+1920px
+
+No overflow.
+
+No layout shift.
+
+--------------------------------------------------------
+PERFORMANCE
+--------------------------------------------------------
+
+Lighthouse
+
+Performance > 95
+
+SEO > 100
+
+Accessibility > 95
+
+Best Practices > 100
+
+Use
+
+Image optimization
+
+Dynamic imports
+
+Lazy loading
+
+Code splitting
+
+Tree shaking
+
+--------------------------------------------------------
+SEO
+--------------------------------------------------------
+
+Generate
+
+Metadata
+
+Open Graph
+
+Twitter Card
+
+robots.txt
+
+sitemap.xml
+
+JSON-LD
+
+Favicons
+
+Manifest
+
+--------------------------------------------------------
+ACCESSIBILITY
+--------------------------------------------------------
+
+Keyboard navigation.
+
+ARIA labels.
+
+Focus states.
+
+Semantic HTML.
+
+--------------------------------------------------------
+CODE QUALITY
+--------------------------------------------------------
+
+Strict TypeScript.
+
+No any types.
+
+No warnings.
+
+No console.log.
+
+No ESLint errors.
+
+No hydration errors.
+
+No build errors.
+
+No unused code.
+
+--------------------------------------------------------
+DEPLOYMENT
+--------------------------------------------------------
+
+The project must run perfectly with
+
+npm install
+
+npm run dev
+
+npm run build
+
+npm start
+
+It must deploy without modification on
+
+Vercel
+
+Netlify
+
+Docker
+
+--------------------------------------------------------
+README
+--------------------------------------------------------
+
+Create a professional README including
+
+Project overview
+
+Tech stack
+
+Folder structure
+
+Installation
+
+Development
+
+Environment variables
+
+Deployment
+
+Customization
+
+Image replacement
+
+Animation system
+
+Component architecture
+
+Performance
+
+SEO
+
+Accessibility
+
+Troubleshooting
+
+Scripts
+
+Production build
+
+License
+
+Contribution guide
+
+--------------------------------------------------------
+DELIVERABLE
+--------------------------------------------------------
+
+Generate the COMPLETE production-ready project.
+
+No pseudo code.
+
+No TODOs.
+
+No placeholders.
+
+No missing pages.
+
+No broken imports.
+
+No dummy functions.
+
+Everything should compile immediately after npm install.
+
+Every button, animation, interaction and component must work.
+
+The website should look like a $50,000 custom agency website rather than a template.
+
+Before generating any code, first design the complete architecture and component hierarchy.
+
+Then generate the project in a logical order.
+
+Never sacrifice code quality for speed.
