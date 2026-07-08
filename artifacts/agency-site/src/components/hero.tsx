@@ -2,10 +2,26 @@ import React, { useRef, useEffect, useState } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { ArrowRight, ArrowDown } from 'lucide-react';
 import heroMockup from '@assets/generated_images/hero-dashboard.png';
+import featuredMockup from '@assets/generated_images/featured-project.png';
+import gridProject1 from '@assets/generated_images/grid-project-1.png';
+
+const floatingWindows = [
+  { src: heroMockup, alt: 'Analytics dashboard product mockup', url: 'app.axiomwealth.com', className: 'w-[62%] top-0 left-0 rotate-[-3deg]' },
+  { src: featuredMockup, alt: 'Mobile banking app mockup', url: 'atelier.studio', className: 'w-[46%] bottom-0 right-0 rotate-[2deg]' },
+  { src: gridProject1, alt: 'E-commerce storefront mockup', url: 'lexatique-cafe.com', className: 'w-[40%] top-[38%] left-[8%] rotate-[4deg]' },
+];
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % floatingWindows.length);
+    }, 2800);
+    return () => clearInterval(interval);
+  }, []);
 
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 1000], [0, 200]);
@@ -98,41 +114,60 @@ export default function Hero() {
           </a>
         </motion.div>
 
-        {/* Mockup Presentation */}
+        {/* Mockup Presentation — floating, continuously cycling windows */}
         <motion.div
           initial={{ opacity: 0, y: 100 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.5, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
           style={{ y: y1 }}
-          className="w-full max-w-6xl relative perspective-[2000px] preserve-3d"
+          className="w-full max-w-6xl relative perspective-[2000px] preserve-3d h-[340px] sm:h-[420px] md:h-[560px]"
         >
-          {/* Subtle glow behind mockup */}
-          <div className="absolute inset-0 bg-primary/20 blur-[100px] rounded-[40px] z-0 opacity-50" />
-          
-          <motion.div 
-            style={{ 
-              rotateX: smoothY,
-              rotateY: smoothX,
-            }}
-            className="relative z-10 glass-panel rounded-2xl md:rounded-[32px] p-2 md:p-4 shadow-2xl overflow-hidden border border-white/10"
+          {/* Subtle glow behind mockups */}
+          <div className="absolute inset-0 bg-primary/20 blur-[120px] rounded-[40px] z-0 opacity-60" />
+
+          <motion.div
+            style={{ rotateX: smoothY, rotateY: smoothX }}
+            className="relative z-10 w-full h-full"
           >
-            {/* Browser chrome */}
-            <div className="flex items-center gap-2 px-4 py-3 mb-2 opacity-50 border-b border-white/5">
-              <div className="w-3 h-3 rounded-full bg-red-500/80" />
-              <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-              <div className="w-3 h-3 rounded-full bg-green-500/80" />
-            </div>
-            
-            {/* Image */}
-            <div className="relative rounded-lg md:rounded-xl overflow-hidden bg-accent aspect-video border border-white/5">
-              <img 
-                src={heroMockup} 
-                alt="Product Dashboard Mockup" 
-                className="w-full h-full object-cover"
-                loading="eager"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
-            </div>
+            {floatingWindows.map((window, index) => {
+              const isActive = index === activeIndex;
+              return (
+                <motion.div
+                  key={window.url}
+                  className={`absolute glass-panel rounded-xl md:rounded-2xl p-1.5 md:p-2 shadow-2xl overflow-hidden border ${window.className}`}
+                  animate={{
+                    y: [0, -14, 0],
+                    zIndex: isActive ? 30 : 10 + index,
+                    scale: isActive ? 1.06 : 0.94,
+                    opacity: isActive ? 1 : 0.65,
+                    borderColor: isActive ? 'hsl(var(--primary) / 0.5)' : 'hsl(0 0% 100% / 0.1)',
+                  }}
+                  transition={{
+                    y: { duration: 5 + index, repeat: Infinity, ease: 'easeInOut', delay: index * 0.6 },
+                    default: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
+                  }}
+                >
+                  {/* Browser chrome */}
+                  <div className="flex items-center gap-1.5 px-3 py-2 border-b border-white/5">
+                    <div className="w-2 h-2 rounded-full bg-red-500/80" />
+                    <div className="w-2 h-2 rounded-full bg-yellow-500/80" />
+                    <div className="w-2 h-2 rounded-full bg-green-500/80" />
+                    <span className="ml-2 text-[10px] text-muted-foreground/70 truncate">{window.url}</span>
+                  </div>
+
+                  {/* Image */}
+                  <div className="relative rounded-md md:rounded-lg overflow-hidden bg-accent aspect-video border border-white/5">
+                    <img
+                      src={window.src}
+                      alt={window.alt}
+                      className="w-full h-full object-cover"
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+                  </div>
+                </motion.div>
+              );
+            })}
           </motion.div>
         </motion.div>
 
