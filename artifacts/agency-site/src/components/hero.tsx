@@ -1,14 +1,14 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring, useMotionValue, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowDown } from 'lucide-react';
 import heroMockup from '@assets/generated_images/hero-dashboard.png';
 import featuredMockup from '@assets/generated_images/featured-project.png';
 import gridProject1 from '@assets/generated_images/grid-project-1.png';
 
 const floatingWindows = [
-  { src: heroMockup, alt: 'Analytics dashboard product mockup', url: 'app.axiomwealth.com', className: 'w-[58%] top-[6%] left-[2%] rotate-[-4deg]' },
-  { src: featuredMockup, alt: 'Mobile banking app mockup', url: 'atelier.studio', className: 'w-[42%] bottom-[4%] right-[2%] rotate-[3deg]' },
-  { src: gridProject1, alt: 'E-commerce storefront mockup', url: 'lexatique-cafe.com', className: 'w-[38%] top-[32%] left-[30%] rotate-[-1deg]' },
+  { src: heroMockup, alt: 'Analytics dashboard product mockup', url: 'app.axiomwealth.com', className: 'w-[44%] top-[4%] left-[0%] rotate-[-4deg]' },
+  { src: featuredMockup, alt: 'Mobile banking app mockup', url: 'atelier.studio', className: 'w-[44%] bottom-[2%] right-[0%] rotate-[3deg]' },
+  { src: gridProject1, alt: 'E-commerce storefront mockup', url: 'lexatique-cafe.com', className: 'w-[44%] top-[30%] left-[28%] rotate-[-1deg]' },
 ];
 
 const heroStats = [
@@ -18,34 +18,39 @@ const heroStats = [
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [activeIndex, setActiveIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (prefersReducedMotion) return;
     const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % floatingWindows.length);
     }, 2800);
     return () => clearInterval(interval);
-  }, []);
+  }, [prefersReducedMotion]);
 
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 1000], [0, 200]);
   const opacity = useTransform(scrollY, [0, 400], [1, 0]);
 
+  // Motion values updated directly (no React state) so pointer moves never trigger re-renders.
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
   useEffect(() => {
+    if (prefersReducedMotion) return;
     const handleMouseMove = (e: MouseEvent) => {
       const { innerWidth, innerHeight } = window;
-      const x = (e.clientX / innerWidth - 0.5) * 20;
-      const y = (e.clientY / innerHeight - 0.5) * 20;
-      setMousePosition({ x, y });
+      mouseX.set((e.clientX / innerWidth - 0.5) * 20);
+      mouseY.set((e.clientY / innerHeight - 0.5) * 20);
     };
 
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
+  }, [prefersReducedMotion, mouseX, mouseY]);
 
-  const smoothX = useSpring(mousePosition.x, { stiffness: 50, damping: 20 });
-  const smoothY = useSpring(mousePosition.y, { stiffness: 50, damping: 20 });
+  const smoothX = useSpring(mouseX, { stiffness: 50, damping: 20 });
+  const smoothY = useSpring(mouseY, { stiffness: 50, damping: 20 });
 
   return (
     <section 
@@ -150,7 +155,7 @@ export default function Hero() {
               <motion.div
                 key={stat.label}
                 className={`hidden md:flex absolute z-20 flex-col items-start glass-panel rounded-xl px-4 py-3 border border-white/10 shadow-xl ${stat.className}`}
-                animate={{ y: [0, -10, 0] }}
+                animate={prefersReducedMotion ? undefined : { y: [0, -10, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
               >
                 <span className="text-lg font-serif text-primary leading-none mb-1">{stat.value}</span>
@@ -165,7 +170,7 @@ export default function Hero() {
                   key={window.url}
                   className={`absolute glass-panel rounded-xl md:rounded-2xl p-1.5 md:p-2 shadow-2xl overflow-hidden border ${window.className}`}
                   animate={{
-                    y: [0, -14, 0],
+                    y: prefersReducedMotion ? 0 : [0, -14, 0],
                     zIndex: isActive ? 30 : 10 + index,
                     scale: isActive ? 1.06 : 0.94,
                     opacity: isActive ? 1 : 0.65,
@@ -176,8 +181,8 @@ export default function Hero() {
                     default: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
                   }}
                 >
-                  {/* Browser chrome */}
-                  <div className="flex items-center gap-1.5 px-3 py-2 border-b border-white/5">
+                  {/* Browser chrome — solid backing so the URL label stays legible over overlapping cards */}
+                  <div className="flex items-center gap-1.5 px-3 py-2 border-b border-white/5 bg-[#101010] rounded-t-lg md:rounded-t-xl">
                     <div className="w-2 h-2 rounded-full bg-red-500/80" />
                     <div className="w-2 h-2 rounded-full bg-yellow-500/80" />
                     <div className="w-2 h-2 rounded-full bg-green-500/80" />
