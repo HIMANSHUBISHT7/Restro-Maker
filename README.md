@@ -1,5 +1,7 @@
 # Restro-Maker
 
+> **How this was made:** the code in this repository was generated with Replit Agent.
+
 A TypeScript monorepo (pnpm workspaces) containing a marketing website and an API skeleton.
 
 ## Structure
