@@ -8,7 +8,7 @@ A TypeScript monorepo (pnpm workspaces) containing a marketing website and an AP
 | Path | What it is |
 |---|---|
 | `artifacts/agency-site` | Single-page agency website: navbar, hero, featured work, process, pricing, contact and footer sections. React, Vite, Tailwind CSS, Framer Motion, wouter routing |
-| `artifacts/api-server` | Express 5 API. Currently a skeleton with a `/health` route and logger setup |
+| `artifacts/api-server` | Express 5 API. Currently a skeleton with a `/api/healthz` route and logger setup |
 | `artifacts/mockup-sandbox` | Sandbox for previewing UI components (shadcn-style component library) |
 | `lib/api-spec` | OpenAPI specification |
 | `lib/api-zod` | Zod schemas generated from the spec |
@@ -18,7 +18,7 @@ A TypeScript monorepo (pnpm workspaces) containing a marketing website and an AP
 ![Site preview](screenshots/agency-full.jpg)
 
 ## Run locally
-Requires Node.js and [pnpm](https://pnpm.io).
+Requires Node.js and [pnpm](https://pnpm.io). The workspace settings only keep Linux x64 build tools (a Replit default), so install and build on Linux or in a Linux Docker container.
 ```bash
 pnpm install
 pnpm run typecheck
